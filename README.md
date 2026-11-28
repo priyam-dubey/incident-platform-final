@@ -18,21 +18,67 @@ CodeGuard Ops is an open-source, multi-tenant reliability and code-security plat
 
 ---
 
-## What You Will Find Inside the Live Dashboard
+## Live Platform Walkthrough & Screenshots
 
-Visit **[https://codeguard-ops.duckdns.org](https://codeguard-ops.duckdns.org)** and create a free account (each user automatically gets an isolated workspace where they are the workspace `owner`). Here is what each section in the sidebar does:
+Visit **[https://codeguard-ops.duckdns.org](https://codeguard-ops.duckdns.org)** and create a free account (each user automatically gets an isolated workspace where they are the workspace `owner`).
 
 | Dashboard Section | What You Will Find & How to Read It |
 | :--- | :--- |
 | **Overview** | Your command center: total connected repositories, active applications, open incidents, and recent security findings at a glance. |
 | **Repositories** | All GitHub repos linked to your workspace. Click any repository to trigger a fresh scan, inspect its health score, and view file-level issues. |
-| **Code (Findings Explorer)** | Every security vulnerability, leaked secret, or code smell found across your repos—filterable by severity (`Critical`, `High`, `Medium`, `Low`), scanner tool, and status. Clicking a finding shows the exact file path, line number, code snippet, and an AI-assisted fix explanation. |
-| **Applications** | Your live running services (e.g., an Express/MERN backend). Creating an application generates a **one-time API ingestion key** (`ip_live_...`) used by the SDK to send telemetry, plus live charts for Request Rate, Error Rate, and p95 Latency. |
-| **Incidents** | Real-time feed of detected anomalies and outages. Clicking an incident opens the **Incident Investigation View**, showing the timeline, affected endpoints, raw evidence logs/metrics, and ranked **AI Root-Cause Hypotheses** that you can confirm, resolve, or dismiss. |
-| **Deployments** | Tracks release versions and commit SHAs for your applications so spikes in errors or latency can be correlated with a recent code push. |
+| **Code (Findings Explorer)** | Every security vulnerability, leaked secret, or code smell found across your repos—filterable by severity (`Critical`, `High`, `Medium`, `Low`), scanner tool, and status. |
+| **Applications** | Your live running services (e.g., an Express/MERN backend), one-time API ingestion keys (`ip_live_...`), and live charts for Request Rate, Error Rate, and p95 Latency. |
+| **Incidents** | Real-time feed of detected anomalies and outages with timelines, affected endpoints, raw telemetry evidence, and ranked **AI Root-Cause Hypotheses**. |
+| **Deployments** | Tracks release versions and commit SHAs so spikes in errors or latency can be correlated with a recent code push. |
 | **Integrations** | Shows the connection status of GitHub, AI Reasoning (Gemini), and alerting channels (Slack / PagerDuty). Unconfigured optional integrations explicitly show `Not configured`. |
 | **Reports** | High-level reliability and security posture summaries across your workspace repositories and services. |
 | **Settings** | Manage your workspace profile, team members & RBAC roles (`owner`, `admin`, `developer`, `viewer`), and API ingestion key rotation. |
+
+### 1. Connecting GitHub & Integrations
+Navigate to **Integrations** in the left sidebar to connect your GitHub account, verify AI Reasoning (Gemini) status, and inspect alerting channels.
+
+![Integrations Dashboard](./Screenshots/integrations.png)
+
+### 2. Managing Repositories & Running Security Scans
+Open **Repositories** to view all connected repositories, check their scan status, and trigger on-demand static security and code quality scans.
+
+![Connected Repositories](./Screenshots/repositories.png)
+
+Click into any repository to inspect branch details, scan history, and repository-level security findings:
+
+![Repository Scan Results](./Screenshots/repositories%20scan.png)
+
+### 3. Code Analysis & AI-Assisted Fix Explanations
+Open **Code** to filter every detected vulnerability, leaked secret, or type/lint issue by severity (`Critical`, `High`, `Medium`, `Low`) and scanner tool:
+
+![Code Analysis Findings](./Screenshots/code%20analysis.png)
+
+Selecting a finding opens the exact file location, rule details, and **AI Code Analysis** explaining why the pattern is risky and how to patch it safely:
+
+![AI Code Analysis](./Screenshots/AI%20code%20analysis.png)
+
+### 4. Live Application Telemetry
+Go to **Applications** to register a running service, generate its one-time ingestion key, and monitor live request throughput, error rates, and p95 latency:
+
+![Applications Monitoring](./Screenshots/applications.png)
+
+### 5. Automated Incident Detection & AI Root-Cause Analysis
+When an error spike or latency regression occurs, **Incidents** captures the event automatically and correlates telemetry with recent changes:
+
+![Incidents Feed](./Screenshots/incident.png)
+
+Opening an incident reveals the detailed evidence timeline and ranked **AI Root-Cause Hypotheses** for engineer review:
+
+![Incident Investigation and AI RCA](./Screenshots/incident%202.png)
+
+### 6. Workspace Reports & Multi-Tenant Database Isolation
+View aggregated security and reliability metrics under **Reports**:
+
+![Workspace Reports](./Screenshots/reports.png)
+
+Every user, workspace, repository, and incident is isolated in PostgreSQL with strict tenant boundaries:
+
+![PostgreSQL Multi-Tenant Users Table](./Screenshots/database-users.png)
 
 ---
 
@@ -129,6 +175,7 @@ make test-ui-e2e       # Playwright browser end-to-end checks
 │   ├── scanner/              # Unified runner for Semgrep, Bandit, Ruff, ESLint, tsc, Gitleaks
 │   └── node-sdk/             # OpenTelemetry auto-instrumentation SDK for Node.js/Express
 ├── infra/docker/             # Production & local Docker Compose manifests and Caddy config
+├── Screenshots/              # Live platform dashboard & database screenshots
 ├── docs/                     # Architecture, API reference, deployment & onboarding guides
 └── tests/                    # Unit, integration, e2e, and Playwright UI test suites
 ```
